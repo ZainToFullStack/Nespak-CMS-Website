@@ -1,0 +1,2641 @@
+@import "tailwindcss";
+@custom-variant admin-dark (&:where(.admin-theme-root.dark, .admin-theme-root.dark *));
+
+/* Keep existing admin utility-based pages readable in the locally scoped admin theme. */
+.admin-theme-root.dark .bg-white { background-color: #0f172a; }
+.admin-theme-root.dark .bg-slate-50 { background-color: #020617; }
+.admin-theme-root.dark .bg-slate-100 { background-color: #1e293b; }
+.admin-theme-root.dark .text-slate-900 { color: #f1f5f9; }
+.admin-theme-root.dark .text-slate-800,
+.admin-theme-root.dark .text-slate-700 { color: #e2e8f0; }
+.admin-theme-root.dark .text-slate-600,
+.admin-theme-root.dark .text-slate-500 { color: #94a3b8; }
+.admin-theme-root.dark .border-slate-200 { border-color: #334155; }
+.admin-theme-root.dark input,
+.admin-theme-root.dark select,
+.admin-theme-root.dark textarea { color-scheme: dark; }
+
+@layer base {
+  :root {
+    --color-bg-primary: #020617;
+    --color-text-primary: #f8fafc;
+    --color-accent: #dc2626;
+  }
+
+  html.light {
+    --color-bg-primary: #ffffff;
+    --color-text-primary: #0f172a;
+    --color-accent: #dc2626;
+    color-scheme: light;
+  }
+
+  html.dark {
+    --color-bg-primary: #020617;
+    --color-text-primary: #f8fafc;
+    --color-accent: #ef4444;
+    color-scheme: dark;
+  }
+
+  /* High contrast accessibility overrides */
+  html.high-contrast {
+    filter: contrast(1.15);
+  }
+
+  html.high-contrast.dark {
+    --color-bg-primary: #000000;
+    --color-text-primary: #ffffff;
+  }
+
+  html.high-contrast.light {
+    --color-bg-primary: #ffffff;
+    --color-text-primary: #000000;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    transition: background-color 0.25s ease, color 0.25s ease;
+    overflow-x: hidden;
+  }
+
+  html.light #careers .careers-cta-banner-desc {
+    color: #ffffff !important;
+  }
+
+  /* Light mode — Navbar dropdown panel */
+  html.light .nav-dropdown-panel {
+    background-color: #ffffff !important;
+    border-color: #e2e8f0 !important;
+  }
+
+  html.light .nav-dropdown-panel > div:first-child {
+    border-bottom-color: #e2e8f0 !important;
+  }
+
+  html.light .nav-dropdown-panel > div:first-child p {
+    color: #dc2626 !important;
+  }
+
+  html.light .nav-dropdown-panel > button {
+    color: #334155 !important;
+  }
+
+  html.light .nav-dropdown-panel > button:hover {
+    background-color: #fee2e2 !important;
+    color: #b91c1c !important;
+  }
+
+  /* ============================================================
+     Light mode — Sub-page hero text
+     Keeps text WHITE over the dark hero image banner
+     ============================================================ */
+  html.light .subpage-hero h1,
+  html.light .subpage-hero h1.text-white {
+    color: #ffffff !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6) !important;
+  }
+
+  html.light .subpage-hero p,
+  html.light .subpage-hero p.text-slate-200,
+  html.light .subpage-hero p.text-slate-300 {
+    color: #e2e8f0 !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5) !important;
+  }
+
+  html.light .subpage-hero p.text-red-500 {
+    color: #ef4444 !important;
+    text-shadow: none !important;
+  }
+
+  /* ============================================================
+     Light mode — Footer newsletter input
+     ============================================================ */
+  html.light .footer-input,
+  html.light input.footer-input {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+
+  html.light .footer-input::placeholder,
+  html.light input.footer-input::placeholder {
+    color: #64748b !important;
+  }
+
+  html.light .footer-input:focus,
+  html.light input.footer-input:focus {
+    border-color: #dc2626 !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15) !important;
+    outline: none !important;
+  }
+
+  /* ============================================================
+     Client Logos Slider — infinite horizontal marquee
+     ============================================================ */
+  @keyframes clientMarquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .client-slider-track {
+    animation-name: clientMarquee;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform;
+    width: max-content;
+  }
+
+  .client-slider-track.client-slider-reverse {
+    animation-direction: reverse;
+  }
+
+  .client-logo-slider:hover .client-slider-track {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .client-slider-track {
+      animation: none;
+    }
+  }
+
+  html.light .client-logo-slider .bg-gradient-to-r {
+    background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 1),
+      rgba(255, 255, 255, 0)
+    ) !important;
+  }
+
+  html.light .client-logo-slider .bg-gradient-to-l {
+    background-image: linear-gradient(
+      to left,
+      rgba(255, 255, 255, 1),
+      rgba(255, 255, 255, 0)
+    ) !important;
+  }
+
+  /* ============================================================
+     Light mode — Sub-page hero + gallery overlays
+     ============================================================ */
+  html.light .subpage-hero-overlay,
+  html.light .subpage-gallery-overlay {
+    background: linear-gradient(
+      to top,
+      rgba(15, 23, 42, 0.95) 0%,
+      rgba(15, 23, 42, 0.75) 50%,
+      rgba(15, 23, 42, 0.45) 100%
+    ) !important;
+  }
+
+  /* ============================================================
+     Light mode — Careers CTA banner
+     ============================================================ */
+  html.light .careers-cta-banner h3,
+  html.light .careers-cta-banner h3.text-white {
+    color: #ffffff !important;
+  }
+
+  html.light .careers-cta-banner p,
+  html.light .careers-cta-banner p.text-slate-300 {
+    color: #e2e8f0 !important;
+  }
+
+  html.light .careers-cta-banner span.bg-red-600\/20 {
+    background-color: rgba(220, 38, 38, 0.25) !important;
+    color: #fca5a5 !important;
+  }
+
+  html.light .careers-cta-banner a.bg-white\/10 {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+  }
+
+  html.light .careers-cta-banner a.bg-white\/10:hover {
+    background-color: rgba(255, 255, 255, 0.25) !important;
+  }
+
+  /* ============================================================
+     Light mode — Scroll to top button
+     ============================================================ */
+  html.light #scroll-to-top-button {
+    background-color: #dc2626 !important;
+    color: #ffffff !important;
+    border-color: #b91c1c !important;
+    box-shadow: 0 10px 20px -5px rgba(220, 38, 38, 0.35) !important;
+  }
+
+  html.light #scroll-to-top-button:hover {
+    background-color: #b91c1c !important;
+    box-shadow: 0 15px 25px -5px rgba(220, 38, 38, 0.5) !important;
+  }
+
+  /* ============================================================
+     Light mode — Services Modal Image Header
+     ============================================================ */
+  html.light .service-modal-header h3,
+  html.light .service-modal-header h3.text-white {
+    color: #ffffff !important;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7) !important;
+  }
+
+  html.light .service-modal-header .text-slate-300,
+  html.light .service-modal-header span.text-slate-300 {
+    color: #e2e8f0 !important;
+  }
+
+  html.light .service-modal-header .text-slate-400,
+  html.light .service-modal-header span.text-slate-400 {
+    color: #cbd5e1 !important;
+  }
+
+  html.light .service-modal-header span.bg-red-700 {
+    color: #ffffff !important;
+  }
+
+  /* ============================================================
+     Light mode — Projects Modal Image Header
+     ============================================================ */
+  html.light .project-modal-header h3,
+  html.light .project-modal-header h3.text-white {
+    color: #ffffff !important;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7) !important;
+  }
+
+  html.light .project-modal-header .text-slate-300,
+  html.light .project-modal-header span.text-slate-300 {
+    color: #e2e8f0 !important;
+  }
+
+  html.light .project-modal-header .text-slate-400,
+  html.light .project-modal-header span.text-slate-400 {
+    color: #cbd5e1 !important;
+  }
+
+  html.light .project-modal-header span.bg-red-700,
+  html.light .project-modal-header span.bg-white\/10 {
+    color: #ffffff !important;
+  }
+
+  /* ============================================================
+     Light mode — Modal close button
+     ============================================================ */
+  html.light .modal-close-btn,
+  html.light button.modal-close-btn {
+    color: #ffffff !important;
+    background-color: #1e293b !important;
+  }
+
+  html.light .modal-close-btn:hover,
+  html.light button.modal-close-btn:hover {
+    background-color: #334155 !important;
+    color: #ffffff !important;
+  }
+
+  /* ============================================================
+     Light mode — native select dropdowns
+     ============================================================ */
+  html.light select {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  html.light select option {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  html.light select optgroup {
+    background-color: #f8fafc !important;
+    color: #0f172a !important;
+  }
+
+  html.light select option:checked,
+  html.light select option:hover {
+    background-color: #fee2e2 !important;
+    color: #b91c1c !important;
+  }
+
+  /* ============================================================
+     Light mode — Language Selector Dropdown
+     ============================================================ */
+  html.light .language-dropdown-panel {
+    background-color: #ffffff !important;
+    border-color: #e2e8f0 !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15) !important;
+  }
+
+  html.light .language-dropdown-panel > div:first-child {
+    border-bottom-color: #e2e8f0 !important;
+  }
+
+  html.light .language-dropdown-panel > div:first-child p {
+    color: #dc2626 !important;
+  }
+
+  html.light .language-dropdown-panel > button,
+  html.light .language-dropdown-panel > button > span {
+    color: #dc2626 !important;
+  }
+
+  html.light .language-dropdown-panel > button:hover {
+    background-color: #fee2e2 !important;
+  }
+
+  html.light .language-dropdown-panel > button:hover,
+  html.light .language-dropdown-panel > button:hover > span {
+    color: #b91c1c !important;
+  }
+
+  html.light .language-dropdown-panel > button.bg-red-700\/25 {
+    background-color: #fee2e2 !important;
+    color: #dc2626 !important;
+    font-weight: 700 !important;
+  }
+
+  html.light .language-dropdown-panel > button.bg-red-700\/25 > span {
+    color: #dc2626 !important;
+  }
+
+  /* ============================================================
+     Light mode — Mobile menu drawer
+     ============================================================ */
+  html.light .mobile-menu-drawer {
+    background-color: #ffffff !important;
+    border-color: #e2e8f0 !important;
+  }
+
+  html.light .mobile-menu-drawer a {
+    color: #dc2626 !important;
+  }
+
+  html.light .mobile-menu-drawer a:hover {
+    background-color: #fee2e2 !important;
+  }
+
+  /* Comprehensive Full-Brightness Light Mode Enhancements */
+  html.light #app-root-container {
+    background-color: #f8fafc !important;
+    color: #0f172a !important;
+  }
+
+  /* Light mode hero overlays — darkened for image & text readability */
+  html.light #hero-slider-container .hero-gradient-overlay-primary {
+    background: linear-gradient(
+      to right,
+      rgba(15, 23, 42, 0.92) 0%,
+      rgba(15, 23, 42, 0.75) 5%,
+      rgba(15, 23, 42, 0.40) 10%
+    ) !important;
+  }
+
+  html.light #hero-slider-container .hero-gradient-overlay-secondary {
+    background: linear-gradient(
+      to top,
+      rgba(15, 23, 42, 0.98) 0%,
+      rgba(15, 23, 42, 0.55) 0%,
+      transparent 100%
+    ) !important;
+  }
+
+  html.light #main-navbar {
+    background-color: rgba(255, 255, 255, 0.94) !important;
+    border-bottom-color: rgba(15, 23, 42, 0.1) !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05) !important;
+  }
+
+  html.light #main-navbar a {
+    color: #334155;
+  }
+
+  html.light #main-navbar a:hover {
+    color: #0f172a;
+    background-color: rgba(0, 0, 0, 0.04);
+  }
+
+  html.light #hero-content-main h1 {
+    color: #ffffff !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6) !important;
+  }
+
+  html.light #hero-content-main p {
+    color: #e2e8f0 !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5) !important;
+  }
+
+  html.light #hero-content-main .hero-caption-card {
+    background-color: rgba(255, 255, 255, 0.9) !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+    color: #0f172a !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  html.light #hero-content-main .hero-caption-text {
+    color: #334155 !important;
+  }
+
+  html.light #hero-view-projects-btn {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+  }
+
+  html.light #hero-view-projects-btn:hover {
+    background-color: #f1f5f9 !important;
+    border-color: #dc2626 !important;
+  }
+
+  /* Light mode for Performance Metrics full-width card */
+  html.light #performance-metrics .perf-metrics-card {
+    background-color: #ffffff !important;
+    border-color: #e2e8f0 !important;
+    box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.07) !important;
+  }
+
+  html.light #performance-metrics .perf-metrics-card h2 {
+    color: #0f172a !important;
+  }
+
+  html.light #performance-metrics .perf-metric-subcard {
+    background-color: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+  }
+
+  html.light #performance-metrics .perf-metric-subcard span:last-child {
+    color: #0f172a !important;
+  }
+
+  html.light #performance-metrics .perf-metric-subcard span:first-of-type {
+    color: #64748b !important;
+  }
+
+  html.light #performance-metrics .perf-badge {
+    background-color: #fee2e2 !important;
+    border-color: #fca5a5 !important;
+    color: #b91c1c !important;
+  }
+
+  html.light #performance-metrics .perf-cert-text {
+    color: #475569 !important;
+  }
+
+  /* Light mode for sections */
+  html.light #about,
+  html.light #services,
+  html.light #projects,
+  html.light #careers,
+  html.light #endorsements,
+  html.light #contact {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  html.light #about h2,
+  html.light #services h2,
+  html.light #projects h2,
+  html.light #careers h2,
+  html.light #endorsements h2,
+  html.light #contact h2 {
+    color: #0f172a !important;
+  }
+
+  html.light #about p,
+  html.light #services p,
+  html.light #projects p,
+  html.light #careers p,
+  html.light #endorsements p,
+  html.light #contact p {
+    color: #475569 !important;
+  }
+
+  /* Light mode for corporate footer */
+  html.light #nespak-footer {
+    background-color: #f8fafc !important;
+    color: #334155 !important;
+    border-top-color: #e2e8f0 !important;
+  }
+
+  html.light #nespak-footer p {
+    color: #475569 !important;
+  }
+
+  html.light #nespak-footer h3,
+  html.light #nespak-footer span {
+    color: #1e293b;
+  }
+
+  /* Light mode hero bottom slider bar */
+  html.light #hero-slider-bottom-bar {
+    background-color: rgba(255, 255, 255, 0.92) !important;
+    border-top-color: rgba(0, 0, 0, 0.1) !important;
+    color: #334155 !important;
+  }
+
+  html.light #hero-slider-bottom-bar button {
+    border-color: rgba(0, 0, 0, 0.15) !important;
+    color: #1e293b !important;
+    background-color: rgba(0, 0, 0, 0.04) !important;
+  }
+
+  html.light #hero-slider-bottom-bar button:hover {
+    background-color: #dc2626 !important;
+    color: #ffffff !important;
+    border-color: #dc2626 !important;
+  }
+
+  html.light #hero-slider-bottom-bar span {
+    color: #475569 !important;
+  }
+
+  /* Light mode HUD Draggable Navigator */
+  html.light #draggable-hud-indicator > div {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    border-color: rgba(0, 0, 0, 0.12) !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12) !important;
+    color: #0f172a !important;
+  }
+
+  html.light #draggable-hud-indicator span.truncate {
+    color: #0f172a !important;
+  }
+
+  html.light #draggable-hud-indicator svg {
+    color: #64748b !important;
+  }
+
+  html.light #draggable-hud-indicator svg:hover {
+    color: #0f172a !important;
+  }
+
+  /* Light mode cards across sections */
+  html.light .bg-slate-900\/80,
+  html.light .bg-slate-900\/90,
+  html.light .bg-slate-900\/60,
+  html.light .bg-slate-900,
+  html.light .bg-slate-950\/90,
+  html.light .bg-slate-950\/80,
+  html.light .bg-slate-950\/60,
+  html.light .bg-slate-950\/50,
+  html.light .bg-\[\#141b2d\] {
+    background-color: #ffffff !important;
+    border-color: #e2e8f0 !important;
+    color: #0f172a !important;
+    box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.05) !important;
+  }
+
+  html.light .text-slate-300,
+  html.light .text-slate-400 {
+    color: #475569 !important;
+  }
+
+  /* ✅ FIX: Only slate-200 gets inverted. `.text-white` is intentionally
+     NOT inverted here, because many sections place white text on top of
+     dark images/overlays. Those sections carry their own `.on-dark`
+     scope, which is enforced at the bottom of this file. */
+  html.light .text-slate-200 {
+    color: #0f172a !important;
+  }
+
+  html.light .text-white.text-red-500,
+  html.light .text-white.text-red-400,
+  html.light span.text-red-500,
+  html.light span.text-red-400,
+  html.light p.text-red-500,
+  html.light h2.text-red-500,
+  html.light h3.text-red-500 {
+    color: #dc2626 !important;
+  }
+
+  html.light button.bg-red-700,
+  html.light button.bg-red-600,
+  html.light .bg-red-600,
+  html.light .bg-red-700 {
+    color: #ffffff !important;
+  }
+}
+
+/* Custom crisp scrollbar */
+.scrollbar-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.6);
+}
+
+html.light ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #dc2626;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b91c1c;
+}
+
+/* Accessible focus outlines */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #ef4444;
+  outline-offset: 2px;
+}
+
+/* Page Transition & Active Section Animations */
+@keyframes sectionEnter {
+  0% { opacity: 0; transform: translateY(28px) scale(0.995); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes pageBeacon {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.35); opacity: 0.4; }
+}
+
+@keyframes toastSlideIn {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.85); }
+  60% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes borderShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(220, 38, 38, 0.4), inset 0 0 15px rgba(220, 38, 38, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(220, 38, 38, 0.8), inset 0 0 25px rgba(220, 38, 38, 0.4);
+  }
+}
+
+.animate-section-enter { animation: sectionEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-beacon { animation: pageBeacon 2s cubic-bezier(0, 0, 0.2, 1) infinite; }
+.animate-toast-slide { animation: toastSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-border-shimmer { background-size: 200% 100%; animation: borderShimmer 3s ease infinite; }
+.active-page-glow { animation: pulseGlow 3s ease-in-out infinite; }
+
+/* ============================================================
+   Project Stats Slider — infinite right-to-left marquee
+   ============================================================ */
+@keyframes statsMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.stats-slider-track {
+  animation-name: statsMarquee;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+  width: max-content;
+}
+
+.stats-slider:hover .stats-slider-track,
+.stats-slider-track:hover {
+  animation-play-state: running !important;
+}
+
+.stats-card:hover {
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stats-slider-track {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   Project Stats Slider — light / dark theme colors
+   ============================================================ */
+.stats-section {
+  background-color: #020617;
+}
+
+html.light .stats-section {
+  background-color: #ffffff !important;
+}
+
+.stats-heading { color: #ffffff; }
+.stats-paragraph { color: #94a3b8; }
+.stats-card {
+  background-color: rgba(15, 23, 42, 0.8);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.stats-number { background-image: linear-gradient(to bottom, #ffffff, #94a3b8); }
+.stats-label { color: #e2e8f0; }
+.stats-subtitle { color: #64748b; }
+.stats-slider-fade-left { background-image: linear-gradient(to right, #020617, transparent); }
+.stats-slider-fade-right { background-image: linear-gradient(to left, #020617, transparent); }
+
+html.light .stats-heading { color: #0f172a !important; }
+html.light .stats-paragraph { color: #475569 !important; }
+html.light .stats-card {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.06);
+}
+html.light .stats-number { background-image: linear-gradient(to bottom, #0f172a, #64748b) !important; }
+html.light .stats-label { color: #1e293b !important; }
+html.light .stats-subtitle { color: #64748b !important; }
+html.light .stats-slider-fade-left { background-image: linear-gradient(to right, #ffffff, transparent) !important; }
+html.light .stats-slider-fade-right { background-image: linear-gradient(to left, #ffffff, transparent) !important; }
+
+html.light .stats-card:hover {
+  border-color: rgba(220, 38, 38, 0.6) !important;
+}
+
+/* ============================================================
+   NESPAK SECTORS — Title & Description always visible
+   ============================================================ */
+html.light .sectors-section .sector-title,
+html.light .sectors-section .sector-title.text-white,
+html.light .sectors-section .sector-title-pill .sector-title,
+html.light body .sectors-section .sector-card .sector-title,
+html.dark  .sectors-section .sector-title,
+body .sectors-section .sector-title {
+  color: #ffffff !important;
+}
+
+html.light .sectors-section .sector-title-hover,
+html.light body .sectors-section .sector-card .sector-title-hover,
+html.dark  .sectors-section .sector-title-hover,
+body .sectors-section .sector-title-hover {
+  color: #ffffff !important;
+}
+
+html.light .sectors-section .sector-desc,
+html.light body .sectors-section .sector-card .sector-desc,
+html.dark  .sectors-section .sector-desc,
+body .sectors-section .sector-desc {
+  color: #f1f5f9 !important;
+}
+
+html.light .sectors-section .sector-readmore,
+html.dark  .sectors-section .sector-readmore,
+body .sectors-section .sector-readmore {
+  color: #ffffff !important;
+}
+
+/* ============================================================
+   Sector Detail Page — premium editorial layout
+   ============================================================ */
+.sector-detail-page { background-color: #020617; }
+html.light .sector-detail-page { background-color: #ffffff !important; }
+
+.sector-hero-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(2, 6, 23, 0.95) 0%,
+    rgba(2, 6, 23, 0.75) 30%,
+    rgba(2, 6, 23, 0.35) 60%,
+    rgba(2, 6, 23, 0.15) 100%
+  );
+}
+
+html.light .sector-hero-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(2, 6, 23, 0.95) 0%,
+    rgba(2, 6, 23, 0.75) 30%,
+    rgba(2, 6, 23, 0.35) 60%,
+    rgba(2, 6, 23, 0.15) 100%
+  ) !important;
+}
+
+html.light .sector-hero h1,
+html.light .sector-hero nav,
+html.light .sector-hero p { color: inherit; }
+
+html.light .sector-hero h1 { color: #ffffff !important; }
+
+.sector-back-link { color: #94a3b8; }
+.sector-back-link:hover { color: #dc2626; }
+html.light .sector-back-link { color: #64748b !important; }
+html.light .sector-back-link:hover { color: #dc2626 !important; }
+
+.sector-intro-heading { color: #ffffff; }
+html.light .sector-intro-heading { color: #0f172a !important; }
+
+.sector-intro-paragraph { color: #cbd5e1; }
+html.light .sector-intro-paragraph { color: #475569 !important; }
+
+.sector-drop-cap::first-letter {
+  font-size: 3.2em;
+  font-weight: 900;
+  line-height: 0.85;
+  float: left;
+  margin: 0.05em 0.12em 0 0;
+  color: #dc2626;
+}
+html.light .sector-drop-cap::first-letter { color: #dc2626 !important; }
+
+.sector-divider { border-color: rgba(255, 255, 255, 0.08); }
+html.light .sector-divider { border-color: #e2e8f0 !important; }
+
+.sector-chips-eyebrow { color: #94a3b8; }
+html.light .sector-chips-eyebrow { color: #64748b !important; }
+
+.sector-chip {
+  background-color: rgba(220, 38, 38, 0.06);
+  border-color: rgba(220, 38, 38, 0.2);
+  color: #fca5a5;
+}
+.sector-chip:hover {
+  background-color: rgba(220, 38, 38, 0.12);
+  border-color: rgba(220, 38, 38, 0.4);
+  color: #fecaca;
+}
+html.light .sector-chip {
+  background-color: rgba(220, 38, 38, 0.05) !important;
+  border-color: rgba(220, 38, 38, 0.2) !important;
+  color: #b91c1c !important;
+}
+html.light .sector-chip:hover {
+  background-color: rgba(220, 38, 38, 0.1) !important;
+  border-color: rgba(220, 38, 38, 0.35) !important;
+  color: #991b1b !important;
+}
+
+.sector-stats-eyebrow { color: #dc2626; }
+html.light .sector-stats-eyebrow { color: #dc2626 !important; }
+
+.sector-stat-card {
+  background-color: rgba(15, 23, 42, 0.7);
+  border-color: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.3);
+}
+.sector-stat-card:hover {
+  border-color: rgba(220, 38, 38, 0.4);
+  box-shadow: 0 20px 40px -10px rgba(220, 38, 38, 0.2);
+}
+html.light .sector-stat-card {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.06);
+}
+html.light .sector-stat-card:hover {
+  border-color: rgba(220, 38, 38, 0.4) !important;
+  box-shadow: 0 20px 40px -10px rgba(220, 38, 38, 0.15) !important;
+}
+
+.sector-stat-accent {
+  background-image: linear-gradient(to right, #dc2626 0%, #ef4444 60%, transparent 100%);
+}
+html.light .sector-stat-accent {
+  background-image: linear-gradient(to right, #dc2626 0%, #ef4444 60%, transparent 100%) !important;
+}
+
+.sector-stat-icon {
+  background-color: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  color: #ef4444;
+}
+.sector-stat-card:hover .sector-stat-icon {
+  background-color: rgba(220, 38, 38, 0.2);
+}
+html.light .sector-stat-icon {
+  background-color: rgba(220, 38, 38, 0.08) !important;
+  border-color: rgba(220, 38, 38, 0.2) !important;
+  color: #dc2626 !important;
+}
+
+.sector-stat-value { color: #ffffff; }
+html.light .sector-stat-value { color: #0f172a !important; }
+
+.sector-stat-label { color: #64748b; }
+html.light .sector-stat-label { color: #475569 !important; }
+
+.sector-stat-glow {
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.25) 0%, transparent 70%);
+}
+html.light .sector-stat-glow {
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.15) 0%, transparent 70%) !important;
+}
+
+.sector-note {
+  background-color: rgba(15, 23, 42, 0.5);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+html.light .sector-note {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+.sector-note-text { color: #94a3b8; }
+html.light .sector-note-text { color: #64748b !important; }
+
+.sector-cta {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
+  border-color: rgba(220, 38, 38, 0.2);
+}
+html.light .sector-cta {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%) !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.08);
+}
+.sector-cta-title { color: #ffffff; }
+html.light .sector-cta-title { color: #0f172a !important; }
+.sector-cta-text { color: #cbd5e1; }
+html.light .sector-cta-text { color: #475569 !important; }
+
+/* ============================================================
+   SECTOR HERO — Breadcrumb, Eyebrow, Title always LIGHT
+   ============================================================ */
+.sector-hero-breadcrumb,
+html.light .sector-hero-breadcrumb,
+html.dark .sector-hero-breadcrumb {
+  color: #cbd5e1 !important;
+}
+
+.sector-hero-breadcrumb button,
+html.light .sector-hero-breadcrumb button,
+html.dark .sector-hero-breadcrumb button {
+  color: inherit !important;
+}
+
+.sector-hero-breadcrumb button:hover,
+html.light .sector-hero-breadcrumb button:hover,
+html.dark .sector-hero-breadcrumb button:hover {
+  color: #f87171 !important;
+}
+
+.sector-hero-breadcrumb-current,
+html.light .sector-hero-breadcrumb-current,
+html.dark .sector-hero-breadcrumb-current {
+  color: #f87171 !important;
+}
+
+.sector-hero-eyebrow,
+html.light .sector-hero-eyebrow,
+html.dark .sector-hero-eyebrow {
+  color: #f87171 !important;
+}
+
+.sector-hero-title,
+html.light .sector-hero-title,
+html.dark .sector-hero-title,
+html.light .sector-hero h1,
+html.dark .sector-hero h1,
+.sector-hero h1 {
+  color: #ffffff !important;
+  background: none !important;
+  background-color: transparent !important;
+  padding: 0 !important;
+}
+
+html.light .sector-hero .text-white {
+  color: #ffffff !important;
+}
+
+/* ============================================================
+   SECTOR INTRO — Highlighted important facts in red
+   ============================================================ */
+.sector-intro-highlight {
+  color: #ef4444;
+  font-weight: 600;
+}
+html.light .sector-intro-highlight {
+  color: #dc2626 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ALWAYS-LIGHT TEXT OVER DARK IMAGES / OVERLAYS
+   Declared OUTSIDE @layer base so it beats Tailwind's layered
+   utilities. Do NOT wrap this in @layer — that's what was
+   breaking the Advanced NESPAK Services title in light theme.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ---------- Advanced NESPAK Services slider ---------- */
+.adv-services-slide h2,
+.adv-services-slide .adv-services-title,
+.adv-services-slide h2.adv-services-title,
+.adv-services-slide h2.text-white,
+html.light .adv-services-slide h2,
+html.light .adv-services-slide .adv-services-title,
+html.light .adv-services-slide h2.adv-services-title,
+html.light .adv-services-slide h2.text-white,
+html.dark  .adv-services-slide h2,
+html.dark  .adv-services-slide .adv-services-title,
+html.dark  .adv-services-slide h2.adv-services-title,
+html.dark  .adv-services-slide h2.text-white {
+  color: #ffffff !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  padding: 0 !important;
+}
+
+.adv-services-slide .adv-services-eyebrow,
+html.light .adv-services-slide .adv-services-eyebrow,
+html.light .adv-services-slide p.adv-services-eyebrow,
+html.dark  .adv-services-slide .adv-services-eyebrow,
+html.dark  .adv-services-slide p.adv-services-eyebrow {
+  color: #ef4444 !important;
+}
+
+.adv-services-slide li,
+.adv-services-slide .adv-services-bullet-text,
+.adv-services-slide li span,
+html.light .adv-services-slide li,
+html.light .adv-services-slide .adv-services-bullet-text,
+html.light .adv-services-slide li span,
+html.dark  .adv-services-slide li,
+html.dark  .adv-services-slide .adv-services-bullet-text,
+html.dark  .adv-services-slide li span {
+  color: #e2e8f0 !important;
+}
+
+.adv-services-slide .adv-services-bullet-dot,
+html.light .adv-services-slide .adv-services-bullet-dot,
+html.dark  .adv-services-slide .adv-services-bullet-dot {
+  background-color: #ef4444 !important;
+}
+
+/* ---------- Generic dark-image sections: force light text ---------- */
+html.light .subpage-hero h1,
+html.light .sector-hero h1,
+html.light .sector-hero-title,
+html.light .sector-hero-breadcrumb,
+html.light .careers-cta-banner h3,
+html.light .service-modal-header h3,
+html.light .project-modal-header h3 {
+  color: #ffffff !important;
+}
+
+html.light .subpage-hero p,
+html.light .careers-cta-banner p,
+html.light .service-modal-header p,
+html.light .project-modal-header p {
+  color: #e2e8f0 !important;
+}
+
+html.light .sector-hero-eyebrow,
+html.light .subpage-hero p.text-red-500 {
+  color: #ef4444 !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ═══════════════════════════════════════════════════════════════
+   LIGHT-MODE ENFORCEMENT FOR LIGHT-BACKGROUND SECTIONS
+   Declared OUTSIDE @layer base so it beats Tailwind utilities.
+   These sections use light backgrounds in light mode, so text
+   must flip to DARK SLATE. Do NOT wrap this in @layer.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ---------- #about section (NespakSection) ---------- */
+html.light #about h2,
+html.light #about h2.text-white,
+html.light #about .text-white,
+html.light #about h4,
+html.light #about h4.text-white,
+html.light #about p,
+html.light #about p.text-slate-300,
+html.light #about p.text-slate-400,
+html.light #about span.text-white {
+  color: #0f172a !important;
+}
+
+/* Softer slate for descriptive paragraphs */
+html.light #about p,
+html.light #about p.text-slate-300,
+html.light #about p.text-slate-400 {
+  color: #475569 !important;
+}
+
+/* Keep the eyebrow red */
+html.light #about .text-red-500,
+html.light #about p.text-red-500 {
+  color: #dc2626 !important;
+}
+
+/* Pillar cards — white card in light mode with dark text */
+html.light #about .bg-white\/\[0\.02\],
+html.light #about .bg-white\/\[0\.03\],
+html.light #about .bg-white\/\[0\.05\],
+html.light #about .bg-white\/\[0\.06\] {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Stat cards in About metrics grid */
+html.light #about .bg-slate-950\/80 {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* The metric numbers should stay dark and bold */
+html.light #about .text-2xl,
+html.light #about .text-xl {
+  color: #0f172a !important;
+}
+
+/* Keep the "ESTD. 1973" red badge readable */
+html.light #about .bg-red-700 {
+  background-color: #dc2626 !important;
+  color: #ffffff !important;
+}
+
+/* Headquarters plate at the bottom of the image — stays dark-on-image */
+html.light #about .bg-slate-950\/80.border-t,
+html.light #about .backdrop-blur-md {
+  background-color: rgba(2, 6, 23, 0.85) !important;
+  color: #ffffff !important;
+}
+html.light #about .backdrop-blur-md p {
+  color: #e2e8f0 !important;
+}
+html.light #about .backdrop-blur-md p:first-child {
+  color: #ef4444 !important;
+}
+
+/* ---------- Footer (light mode) ---------- */
+html.light #nespak-footer {
+  background-color: #f8fafc !important;
+  color: #334155 !important;
+  border-top-color: #e2e8f0 !important;
+}
+
+/* All plain text inside footer */
+html.light #nespak-footer p,
+html.light #nespak-footer span,
+html.light #nespak-footer a {
+  color: #475569 !important;
+}
+
+/* Headings & strong labels (Quick Nav, Divisions, HQ, Tender Alerts) */
+html.light #nespak-footer h3,
+html.light #nespak-footer h3.text-red-500,
+html.light #nespak-footer .text-red-500 {
+  color: #dc2626 !important;
+}
+
+/* Bold names inside footer cards (Lahore Head Office, Regional Hubs) */
+html.light #nespak-footer .font-semibold.text-white,
+html.light #nespak-footer strong.text-white,
+html.light #nespak-footer strong {
+  color: #0f172a !important;
+}
+
+/* The main brand paragraph under the logo */
+html.light #nespak-footer p.text-slate-400,
+html.light #nespak-footer p.text-slate-300 {
+  color: #475569 !important;
+}
+
+/* Certifications row icons stay red; text slate */
+html.light #nespak-footer .text-slate-300 {
+  color: #334155 !important;
+}
+
+/* "TENDER ALERTS & ENGINEERING BULLETINS" heading */
+html.light #nespak-footer p.text-xs.font-bold.uppercase.text-white,
+html.light #nespak-footer .tracking-wider.text-white {
+  color: #0f172a !important;
+}
+
+/* Newsletter input */
+html.light #nespak-footer .footer-input,
+html.light #nespak-footer input.footer-input {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+html.light #nespak-footer .footer-input::placeholder {
+  color: #64748b !important;
+}
+
+/* Bottom legal row */
+html.light #nespak-footer .text-slate-400,
+html.light #nespak-footer .text-\[\#94a3b8\] {
+  color: #64748b !important;
+}
+
+/* Copyright line — main brand name should be dark */
+html.light #nespak-footer p strong,
+html.light #nespak-footer p strong.text-white {
+  color: #0f172a !important;
+}
+
+/* Legal links row + scroll-to-top pill */
+html.light #nespak-footer .text-slate-300,
+html.light #nespak-footer .hover\:text-white:hover {
+  color: #334155 !important;
+}
+
+html.light #nespak-footer button {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #1e293b !important;
+}
+html.light #nespak-footer button:hover {
+  border-color: #dc2626 !important;
+  color: #dc2626 !important;
+}
+html.light #nespak-footer button svg {
+  color: #dc2626 !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ═══════════════════════════════════════════════════════════════
+   #services (OurServices) — light-mode enforcement
+   Declared OUTSIDE @layer so it beats Tailwind utilities.
+   Fixes: card titles invisible until hover in light theme.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Section heading + subtitle */
+html.light #services h2,
+html.light #services h2.text-white {
+  color: #0f172a !important;
+}
+html.light #services p.text-slate-400,
+html.light #services p.text-slate-300 {
+  color: #475569 !important;
+}
+
+/* Keep the red eyebrow red */
+html.light #services p.text-red-500 {
+  color: #dc2626 !important;
+}
+
+/* ---------- Service card surface ---------- */
+html.light #services .bg-slate-900\/80,
+html.light #services .bg-slate-900\/90,
+html.light #services .bg-slate-900\/60,
+html.light #services .bg-slate-900 {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* ---------- CARD TITLE — the main bug ---------- */
+html.light #services h3,
+html.light #services h3.text-white,
+html.light #services .group h3,
+html.light #services .group h3.text-white {
+  color: #0f172a !important;
+}
+/* Hover state — keep red (that part was already working) */
+html.light #services .group:hover h3,
+html.light #services h3.group-hover\:text-red-400 {
+  color: #dc2626 !important;
+}
+
+/* ---------- Card description ---------- */
+html.light #services p.text-slate-400,
+html.light #services p.text-slate-300,
+html.light #services .group p {
+  color: #475569 !important;
+}
+
+/* ---------- Scope tags ---------- */
+html.light #services span.bg-white\/5,
+html.light #services span.text-slate-300,
+html.light #services .group span {
+  background-color: #f1f5f9 !important;
+  color: #334155 !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* ---------- "View Full Scope" footer label ---------- */
+html.light #services span.text-slate-500,
+html.light #services .group span.text-\[\#64748b\] {
+  color: #64748b !important;
+}
+html.light #services .group:hover span,
+html.light #services .group:hover span.text-slate-500 {
+  color: #dc2626 !important;
+}
+html.light #services .group svg {
+  color: #64748b !important;
+}
+html.light #services .group:hover svg {
+  color: #dc2626 !important;
+}
+
+/* Tab pills (non-active) */
+html.light #services button.bg-white\/5 {
+  background-color: #f1f5f9 !important;
+  color: #334155 !important;
+  border-color: #e2e8f0 !important;
+}
+html.light #services button.bg-white\/5:hover {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+/* Active tab keeps its red */
+html.light #services button.bg-red-700,
+html.light #services button.bg-red-600 {
+  color: #ffffff !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   #projects (OurProjects) — light-mode enforcement
+   Same fix as services. Keeps everything readable in light theme.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Section heading + subtitle */
+html.light #projects h2,
+html.light #projects h2.text-white {
+  color: #0f172a !important;
+}
+html.light #projects p.text-slate-400,
+html.light #projects p.text-slate-300 {
+  color: #475569 !important;
+}
+
+/* Red eyebrow */
+html.light #projects p.text-red-500 {
+  color: #dc2626 !important;
+}
+
+/* Filter pills (non-active) */
+html.light #projects button.bg-white\/5 {
+  background-color: #f1f5f9 !important;
+  color: #334155 !important;
+  border-color: #e2e8f0 !important;
+}
+html.light #projects button.bg-white\/5:hover {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+html.light #projects button.bg-red-700,
+html.light #projects button.bg-red-600 {
+  color: #ffffff !important;
+}
+
+/* ---------- Impact metrics bar ---------- */
+html.light #projects .bg-slate-950\/80 {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+html.light #projects .bg-slate-950\/80 p.text-white,
+html.light #projects .bg-slate-950\/80 p.text-base.font-black {
+  color: #0f172a !important;
+}
+html.light #projects .bg-slate-950\/80 p.text-slate-400 {
+  color: #64748b !important;
+}
+
+/* ---------- Project card surface ---------- */
+html.light #projects .bg-slate-900\/80,
+html.light #projects .bg-slate-900\/90,
+html.light #projects .bg-slate-900\/60,
+html.light #projects .bg-slate-900 {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* ---------- CARD TITLE ---------- */
+html.light #projects h3,
+html.light #projects h3.text-white,
+html.light #projects .group h3,
+html.light #projects .group h3.text-white {
+  color: #0f172a !important;
+}
+html.light #projects .group:hover h3 {
+  color: #dc2626 !important;
+}
+
+/* ---------- Card location line (MapPin + text) ---------- */
+html.light #projects .group span,
+html.light #projects .group .text-slate-400 {
+  color: #64748b !important;
+}
+html.light #projects .group .text-slate-400 svg {
+  color: #dc2626 !important;
+}
+
+/* ---------- Card description ---------- */
+html.light #projects p.text-slate-400,
+html.light #projects p.text-slate-300,
+html.light #projects .group p {
+  color: #475569 !important;
+}
+
+/* ---------- Category badge on image (keep as-is over image) ---------- */
+html.light #projects .bg-slate-950\/80.text-red-400 {
+  color: #f87171 !important;
+  background-color: rgba(2, 6, 23, 0.75) !important;
+}
+
+/* ---------- Year badge — keep white on red ---------- */
+html.light #projects .bg-red-700 {
+  color: #ffffff !important;
+}
+
+/* ---------- Card footer: metric + "View Project" ---------- */
+html.light #projects .group .font-mono.text-slate-400,
+html.light #projects .group span.text-\[\#94a3b8\] {
+  color: #64748b !important;
+}
+html.light #projects .group .group-hover\:text-red-400,
+html.light #projects .group:hover .text-slate-400 {
+  color: #dc2626 !important;
+}
+html.light #projects .group svg {
+  color: #64748b !important;
+}
+html.light #projects .group:hover svg {
+  color: #dc2626 !important;
+}
+
+/* ---------- Pagination controls ---------- */
+html.light #projects .border-white\/20 {
+  border-color: #cbd5e1 !important;
+  color: #334155 !important;
+}
+html.light #projects .border-white\/20:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #dc2626 !important;
+  color: #dc2626 !important;
+}
+html.light #projects .border-white\/5 {
+  border-color: #e2e8f0 !important;
+  color: #cbd5e1 !important;
+}
+html.light #projects span.font-mono.text-slate-300 {
+  color: #334155 !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ═══════════════════════════════════════════════════════════════
+   SUB-PAGE (SubPage.tsx) — light-mode enforcement
+   Declared OUTSIDE @layer so it beats Tailwind utilities.
+   Fixes: card titles, captions and descriptions invisible in
+   light mode until hover (same bug as services/projects).
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ---------- Section background & breadcrumb ---------- */
+html.light section:has(.subpage-hero) {
+  background-color: #ffffff !important;
+}
+
+html.light .subpage-hero {
+  border-color: #e2e8f0 !important;
+}
+
+html.light nav[aria-label="Breadcrumb"] button {
+  color: #64748b !important;
+}
+html.light nav[aria-label="Breadcrumb"] button:hover {
+  color: #dc2626 !important;
+}
+html.light nav[aria-label="Breadcrumb"] svg {
+  color: #94a3b8 !important;
+}
+html.light nav[aria-label="Breadcrumb"] span.text-red-500 {
+  color: #dc2626 !important;
+}
+
+/* ---------- Hero overlay keeps white text over image ---------- */
+html.light .subpage-hero h1,
+html.light .subpage-hero h1.text-white {
+  color: #ffffff !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6) !important;
+}
+html.light .subpage-hero p,
+html.light .subpage-hero p.text-slate-200,
+html.light .subpage-hero p.text-slate-300 {
+  color: #e2e8f0 !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5) !important;
+}
+html.light .subpage-hero p.text-red-500 {
+  color: #ef4444 !important;
+  text-shadow: none !important;
+}
+
+/* ---------- Body paragraphs ---------- */
+html.light section:has(.subpage-hero) > div > div.max-w-4xl p,
+html.light section:has(.subpage-hero) p.text-slate-400 {
+  color: #475569 !important;
+}
+/* Inline red highlights from renderMarked stay red */
+html.light section:has(.subpage-hero) span.text-red-400 {
+  color: #dc2626 !important;
+}
+
+/* ---------- "KEY CAPABILITIES" / "IN FOCUS" eyebrows ---------- */
+html.light section:has(.subpage-hero) p.text-red-500 {
+  color: #dc2626 !important;
+}
+
+/* ---------- Capability cards (Key Capabilities) ---------- */
+html.light section:has(.subpage-hero) .bg-slate-900\/80,
+html.light section:has(.subpage-hero) .bg-slate-900\/60,
+html.light section:has(.subpage-hero) .bg-slate-900\/90 {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Card title — the main bug */
+html.light section:has(.subpage-hero) .group h3,
+html.light section:has(.subpage-hero) h3,
+html.light section:has(.subpage-hero) h3.text-white,
+html.light section:has(.subpage-hero) .group h3.text-white {
+  color: #0f172a !important;
+}
+/* Hover keeps red */
+html.light section:has(.subpage-hero) .group:hover h3 {
+  color: #dc2626 !important;
+}
+
+/* Card description */
+html.light section:has(.subpage-hero) .group p,
+html.light section:has(.subpage-hero) p.text-slate-400,
+html.light section:has(.subpage-hero) p.text-slate-300 {
+  color: #475569 !important;
+}
+
+/* Card icons (red square) — keep red, light bg tint */
+html.light section:has(.subpage-hero) .bg-red-600\/10 {
+  background-color: rgba(220, 38, 38, 0.08) !important;
+  border-color: rgba(220, 38, 38, 0.25) !important;
+}
+html.light section:has(.subpage-hero) .text-red-500 {
+  color: #dc2626 !important;
+}
+
+/* ---------- Gallery cards (In Focus) ---------- */
+html.light section:has(.subpage-hero) .group.bg-slate-900\/60 {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Gallery image placeholder bg */
+html.light section:has(.subpage-hero) .bg-slate-950 {
+  background-color: #f1f5f9 !important;
+}
+
+/* Gallery caption (title under image) — the other bug */
+html.light section:has(.subpage-hero) .group .p-5 h3,
+html.light section:has(.subpage-hero) .group h3.text-white {
+  color: #0f172a !important;
+}
+html.light section:has(.subpage-hero) .group:hover h3 {
+  color: #dc2626 !important;
+}
+
+/* Gallery description */
+html.light section:has(.subpage-hero) .group .p-5 p,
+html.light section:has(.subpage-hero) .group p.text-slate-400 {
+  color: #475569 !important;
+}
+
+/* Inline red highlights inside gallery captions/descriptions */
+html.light section:has(.subpage-hero) .group span.text-red-400 {
+  color: #dc2626 !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ═══════════════════════════════════════════════════════════════
+   MAJOR CLIENTS SLIDER — light-mode enforcement
+   Declared OUTSIDE @layer so it beats Tailwind utilities.
+   Fixes: red background bleeding into the "MAJOR CLIENTS"
+   heading, and paragraph/heading low contrast in light theme.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ---------- Section surface ---------- */
+html.light section[aria-label="Major Clients"] {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+/* ---------- Eyebrow "OUR CLIENTS" stays red, no bg ---------- */
+html.light section[aria-label="Major Clients"] p.text-red-500 {
+  color: #dc2626 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  padding: 0 !important;
+}
+
+/* ---------- MAIN HEADING "MAJOR CLIENTS" ---------- */
+/* Kill the accidental red background bleeding in from any global rule */
+html.light section[aria-label="Major Clients"] h2,
+html.light section[aria-label="Major Clients"] h2.text-white {
+  color: #0f172a !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  padding: 0 !important;
+}
+
+/* ---------- Paragraph under the heading ---------- */
+html.light section[aria-label="Major Clients"] p.text-slate-400,
+html.light section[aria-label="Major Clients"] p.text-slate-300 {
+  color: #475569 !important;
+}
+
+/* ---------- Logo strip edge fades — blend with white bg ---------- */
+html.light section[aria-label="Major Clients"] .client-logo-slider .bg-gradient-to-r {
+  background-image: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 1),
+    rgba(255, 255, 255, 0)
+  ) !important;
+}
+html.light section[aria-label="Major Clients"] .client-logo-slider .bg-gradient-to-l {
+  background-image: linear-gradient(
+    to left,
+    rgba(255, 255, 255, 1),
+    rgba(255, 255, 255, 0)
+  ) !important;
+}
+
+/* ---------- Red accent line stays visible on white ---------- */
+html.light section[aria-label="Major Clients"] > div.absolute.top-0 {
+  background-image: linear-gradient(
+    to right,
+    transparent,
+    rgba(220, 38, 38, 0.55),
+    transparent
+  ) !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* ═══════════════════════════════════════════════════════════════
+   SECTOR DETAIL PAGE — EXTENDED BLOCKS LIGHT-MODE ENFORCEMENT
+   Covers: Sector Highlights, Key Deliverables, Quick Facts
+   Declared OUTSIDE @layer base so it beats Tailwind utilities.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ---------- Sector Highlights + Key Deliverables cards surface ---------- */
+html.light .sector-detail-page .bg-white\/\[0\.02\] {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Highlight card titles */
+html.light .sector-detail-page .bg-white\/\[0\.02\] p.text-white,
+html.light .sector-detail-page .bg-white\/\[0\.02\] p.font-bold.text-white {
+  color: #0f172a !important;
+}
+
+/* Highlight card descriptions */
+html.light .sector-detail-page .bg-white\/\[0\.02\] p.text-slate-400,
+html.light .sector-detail-page .bg-white\/\[0\.02\] p.text-slate-300 {
+  color: #475569 !important;
+}
+
+/* Highlight icons stay red */
+html.light .sector-detail-page .bg-white\/\[0\.02\] svg {
+  color: #dc2626 !important;
+}
+
+/* ---------- Key Deliverables list text ---------- */
+html.light .sector-detail-page ul li span,
+html.light .sector-detail-page ul li {
+  color: #475569 !important;
+}
+html.light .sector-detail-page ul li svg {
+  color: #dc2626 !important;
+}
+
+/* ---------- Quick Facts block ---------- */
+html.light .sector-detail-page .text-slate-300 {
+  color: #475569 !important;
+}
+html.light .sector-detail-page .text-red-500 {
+  color: #dc2626 !important;
+}
+
+/* ---------- Stat card label/icons stay red in light ---------- */
+html.light .sector-detail-page .sector-stat-icon {
+  background-color: rgba(220, 38, 38, 0.08) !important;
+  border-color: rgba(220, 38, 38, 0.2) !important;
+  color: #dc2626 !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ═══════════════════════════════════════════════════════════════
+   SECTOR STAT CARD — Options A / B / C / D
+   Sub-detail text, progress bar, horizontal rows
+   Declared OUTSIDE @layer so it beats Tailwind utilities.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ---------- Sub-detail text (Options A, C, D) ---------- */
+.sector-stat-subdetail {
+  color: #64748b; /* slate-500 */
+}
+html.light .sector-detail-page .sector-stat-subdetail {
+  color: #64748b !important;
+}
+
+/* ---------- Progress bar (Option B) ---------- */
+.sector-stat-bar-track {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+html.light .sector-detail-page .sector-stat-bar-track {
+  background-color: #e2e8f0 !important;
+}
+
+.sector-stat-bar-fill {
+  /* uses Tailwind gradient — no override needed */
+}
+
+.sector-stat-percent {
+  color: #ef4444;
+}
+html.light .sector-detail-page .sector-stat-percent {
+  color: #dc2626 !important;
+}
+
+/* ---------- Ensure stat card remains a flex-col container ---------- */
+.sector-stat-card {
+  /* already styled by existing .sector-stat-card rule */
+}
+html.light .sector-detail-page .sector-stat-card {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+html.light .sector-detail-page .sector-stat-card:hover {
+  border-color: rgba(220, 38, 38, 0.4) !important;
+}
+
+/* ---------- Divider inside stat card (for Option A's mt-auto section) ---------- */
+html.light .sector-detail-page .sector-stat-card .sector-divider {
+  border-color: #e2e8f0 !important;
+}
+
+/* ---------- Keep stat value + label dark in light mode ---------- */
+html.light .sector-detail-page .sector-stat-value {
+  color: #0f172a !important;
+}
+html.light .sector-detail-page .sector-stat-label {
+  color: #475569 !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ═══════════════════════════════════════════════════════════════
+   ENHANCED OPTION B — Stats card
+   Tag chip, context line, progress bar, dark/light variants
+   Declared OUTSIDE @layer base so it beats Tailwind utilities.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ---------- Tag chip (top-right of card) ---------- */
+.sector-stat-tag {
+  color: #f87171;
+  background-color: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+}
+html.light .sector-detail-page .sector-stat-tag {
+  color: #dc2626 !important;
+  background-color: rgba(220, 38, 38, 0.08) !important;
+  border-color: rgba(220, 38, 38, 0.2) !important;
+}
+
+/* ---------- Context line ---------- */
+.sector-stat-context {
+  color: #94a3b8; /* slate-400 */
+}
+html.light .sector-detail-page .sector-stat-context {
+  color: #64748b !important;
+}
+
+/* ---------- Progress bar track ---------- */
+.sector-stat-bar-track {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+html.light .sector-detail-page .sector-stat-bar-track {
+  background-color: #e2e8f0 !important;
+}
+
+/* ---------- Progress bar percent + label ---------- */
+.sector-stat-percent {
+  color: #ef4444;
+}
+html.light .sector-detail-page .sector-stat-percent {
+  color: #dc2626 !important;
+}
+
+.sector-stat-percent-label {
+  color: #64748b;
+}
+html.light .sector-detail-page .sector-stat-percent-label {
+  color: #94a3b8 !important;
+}
+
+/* ---------- Card surface ---------- */
+html.light .sector-detail-page .sector-stat-card {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+html.light .sector-detail-page .sector-stat-card:hover {
+  border-color: rgba(220, 38, 38, 0.4) !important;
+}
+
+/* ---------- Value & Label ---------- */
+html.light .sector-detail-page .sector-stat-value {
+  color: #0f172a !important;
+}
+html.light .sector-detail-page .sector-stat-label {
+  color: #475569 !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ═══════════════════════════════════════════════════════════════
+   FULLY FILLED STATS CARD — 6-layer enriched layout
+   Tag chip, milestone, context, trend, sparkline, progress bar
+   Declared OUTSIDE @layer base so it beats Tailwind utilities.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ---------- Tag chip (top-right) ---------- */
+.sector-stat-tag {
+  color: #f87171;
+  background-color: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+}
+html.light .sector-detail-page .sector-stat-tag {
+  color: #dc2626 !important;
+  background-color: rgba(220, 38, 38, 0.08) !important;
+  border-color: rgba(220, 38, 38, 0.2) !important;
+}
+
+/* ---------- Milestone (small top text) ---------- */
+.sector-stat-milestone {
+  color: #94a3b8;
+}
+html.light .sector-detail-page .sector-stat-milestone {
+  color: #64748b !important;
+}
+
+/* ---------- Context line ---------- */
+.sector-stat-context {
+  color: #94a3b8;
+}
+html.light .sector-detail-page .sector-stat-context {
+  color: #64748b !important;
+}
+
+/* ---------- Trend % and label ---------- */
+.sector-stat-trend-pct {
+  color: #34d399; /* emerald-400 */
+}
+html.light .sector-detail-page .sector-stat-trend-pct {
+  color: #059669 !important; /* emerald-600 */
+}
+
+.sector-stat-trend-label {
+  color: #64748b;
+}
+html.light .sector-detail-page .sector-stat-trend-label {
+  color: #94a3b8 !important;
+}
+
+/* ---------- Progress bar track ---------- */
+.sector-stat-bar-track {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+html.light .sector-detail-page .sector-stat-bar-track {
+  background-color: #e2e8f0 !important;
+}
+
+/* ---------- Progress % and label ---------- */
+.sector-stat-percent {
+  color: #ef4444;
+}
+html.light .sector-detail-page .sector-stat-percent {
+  color: #dc2626 !important;
+}
+
+.sector-stat-percent-label {
+  color: #64748b;
+}
+html.light .sector-detail-page .sector-stat-percent-label {
+  color: #94a3b8 !important;
+}
+
+/* ---------- Card surface (light mode) ---------- */
+html.light .sector-detail-page .sector-stat-card {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+html.light .sector-detail-page .sector-stat-card:hover {
+  border-color: rgba(220, 38, 38, 0.4) !important;
+}
+
+/* ---------- Value & Label ---------- */
+html.light .sector-detail-page .sector-stat-value {
+  color: #0f172a !important;
+}
+html.light .sector-detail-page .sector-stat-label {
+  color: #475569 !important;
+}
+
+/* ---------- Sparkline bars (light mode tint) ---------- */
+html.light .sector-detail-page .sector-stat-card .bg-red-500\/60 {
+  background-color: rgba(220, 38, 38, 0.45) !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ═══════════════════════════════════════════════════════════════
+   FULLY FILLED STATS CARD — 9-layer enriched layout
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ---------- Tag chip ---------- */
+.sector-stat-tag {
+  color: #f87171;
+  background-color: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+}
+html.light .sector-detail-page .sector-stat-tag {
+  color: #dc2626 !important;
+  background-color: rgba(220, 38, 38, 0.08) !important;
+  border-color: rgba(220, 38, 38, 0.2) !important;
+}
+
+/* ---------- Milestone ---------- */
+.sector-stat-milestone {
+  color: #94a3b8;
+}
+html.light .sector-detail-page .sector-stat-milestone {
+  color: #64748b !important;
+}
+
+/* ---------- Context ---------- */
+.sector-stat-context {
+  color: #94a3b8;
+}
+html.light .sector-detail-page .sector-stat-context {
+  color: #64748b !important;
+}
+
+/* ---------- Highlight bullet items ---------- */
+.sector-stat-highlight-item {
+  color: #cbd5e1;
+}
+html.light .sector-detail-page .sector-stat-highlight-item {
+  color: #475569 !important;
+}
+
+/* ---------- Trend % ---------- */
+.sector-stat-trend-pct {
+  color: #34d399;
+}
+html.light .sector-detail-page .sector-stat-trend-pct {
+  color: #059669 !important;
+}
+
+.sector-stat-trend-label {
+  color: #64748b;
+}
+html.light .sector-detail-page .sector-stat-trend-label {
+  color: #94a3b8 !important;
+}
+
+/* ---------- Progress bar ---------- */
+.sector-stat-bar-track {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+html.light .sector-detail-page .sector-stat-bar-track {
+  background-color: #e2e8f0 !important;
+}
+
+.sector-stat-percent {
+  color: #ef4444;
+}
+html.light .sector-detail-page .sector-stat-percent {
+  color: #dc2626 !important;
+}
+
+.sector-stat-percent-label {
+  color: #64748b;
+}
+html.light .sector-detail-page .sector-stat-percent-label {
+  color: #94a3b8 !important;
+}
+
+/* ---------- Card surface & text ---------- */
+html.light .sector-detail-page .sector-stat-card {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+html.light .sector-detail-page .sector-stat-card:hover {
+  border-color: rgba(220, 38, 38, 0.4) !important;
+}
+html.light .sector-detail-page .sector-stat-value {
+  color: #0f172a !important;
+}
+html.light .sector-detail-page .sector-stat-label {
+  color: #475569 !important;
+}
+
+/* ---------- Sparkline bars ---------- */
+html.light .sector-detail-page .sector-stat-card .bg-red-500\/60 {
+  background-color: rgba(220, 38, 38, 0.45) !important;
+}
+
+/* ---------- Divider inside card ---------- */
+html.light .sector-detail-page .sector-stat-card .sector-divider {
+  border-color: #e2e8f0 !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ═══════════════════════════════════════════════════════════════
+   FULLY FILLED STATS CARD — 10-layer layout
+   ═══════════════════════════════════════════════════════════════ */
+
+.sector-stat-tag {
+  color: #f87171;
+  background-color: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+}
+html.light .sector-detail-page .sector-stat-tag {
+  color: #dc2626 !important;
+  background-color: rgba(220, 38, 38, 0.08) !important;
+  border-color: rgba(220, 38, 38, 0.2) !important;
+}
+
+.sector-stat-milestone { color: #94a3b8; }
+html.light .sector-detail-page .sector-stat-milestone { color: #64748b !important; }
+
+.sector-stat-context { color: #94a3b8; }
+html.light .sector-detail-page .sector-stat-context { color: #64748b !important; }
+
+.sector-stat-highlight-item { color: #cbd5e1; }
+html.light .sector-detail-page .sector-stat-highlight-item { color: #475569 !important; }
+
+.sector-stat-trend-pct { color: #34d399; }
+html.light .sector-detail-page .sector-stat-trend-pct { color: #059669 !important; }
+
+.sector-stat-trend-label { color: #64748b; }
+html.light .sector-detail-page .sector-stat-trend-label { color: #94a3b8 !important; }
+
+.sector-stat-bar-track { background-color: rgba(255, 255, 255, 0.08); }
+html.light .sector-detail-page .sector-stat-bar-track { background-color: #e2e8f0 !important; }
+
+.sector-stat-percent { color: #ef4444; }
+html.light .sector-detail-page .sector-stat-percent { color: #dc2626 !important; }
+
+.sector-stat-percent-label { color: #64748b; }
+html.light .sector-detail-page .sector-stat-percent-label { color: #94a3b8 !important; }
+
+/* Bottom tag chips */
+.sector-stat-bottom-tag {
+  color: #94a3b8;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+html.light .sector-detail-page .sector-stat-bottom-tag {
+  color: #64748b !important;
+  background-color: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* CTA link */
+.sector-stat-cta { color: #ef4444; }
+html.light .sector-detail-page .sector-stat-cta { color: #dc2626 !important; }
+
+/* Card surface */
+html.light .sector-detail-page .sector-stat-card {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+html.light .sector-detail-page .sector-stat-card:hover {
+  border-color: rgba(220, 38, 38, 0.4) !important;
+}
+html.light .sector-detail-page .sector-stat-value { color: #0f172a !important; }
+html.light .sector-detail-page .sector-stat-label { color: #475569 !important; }
+
+html.light .sector-detail-page .sector-stat-card .bg-red-500\/60 {
+  background-color: rgba(220, 38, 38, 0.45) !important;
+}
+html.light .sector-detail-page .sector-stat-card .sector-divider {
+  border-color: #e2e8f0 !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ═══════════════════════════════════════════════════════════════
+   STATS CARD ENHANCEMENTS (Options 1 & 2)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Tag chip */
+.sector-stat-tag {
+  color: #f87171;
+  background-color: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+}
+html.light .sector-detail-page .sector-stat-tag {
+  color: #dc2626 !important;
+  background-color: rgba(220, 38, 38, 0.08) !important;
+  border-color: rgba(220, 38, 38, 0.2) !important;
+}
+
+/* Milestone */
+.sector-stat-milestone { color: #94a3b8; }
+html.light .sector-detail-page .sector-stat-milestone { color: #64748b !important; }
+
+/* Context */
+.sector-stat-context { color: #94a3b8; }
+html.light .sector-detail-page .sector-stat-context { color: #64748b !important; }
+
+/* Highlight bullets */
+.sector-stat-highlight-item { color: #cbd5e1; }
+html.light .sector-detail-page .sector-stat-highlight-item { color: #475569 !important; }
+
+/* Quality band (Option 2 only) */
+.sector-stat-quality-band {
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+html.light .sector-detail-page .sector-stat-quality-band {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+.sector-stat-quality-label { color: #64748b; }
+html.light .sector-detail-page .sector-stat-quality-label { color: #94a3b8 !important; }
+.sector-stat-quality-value { color: #e2e8f0; }
+html.light .sector-detail-page .sector-stat-quality-value { color: #0f172a !important; }
+
+/* Trend */
+.sector-stat-trend-pct { color: #34d399; }
+html.light .sector-detail-page .sector-stat-trend-pct { color: #059669 !important; }
+.sector-stat-trend-label { color: #64748b; }
+html.light .sector-detail-page .sector-stat-trend-label { color: #94a3b8 !important; }
+
+/* Progress bar */
+.sector-stat-bar-track { background-color: rgba(255, 255, 255, 0.08); }
+html.light .sector-detail-page .sector-stat-bar-track { background-color: #e2e8f0 !important; }
+.sector-stat-percent { color: #ef4444; }
+html.light .sector-detail-page .sector-stat-percent { color: #dc2626 !important; }
+.sector-stat-percent-label { color: #64748b; }
+html.light .sector-detail-page .sector-stat-percent-label { color: #94a3b8 !important; }
+
+/* Bottom tag chips */
+.sector-stat-bottom-tag {
+  color: #94a3b8;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+html.light .sector-detail-page .sector-stat-bottom-tag {
+  color: #64748b !important;
+  background-color: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* CTA link */
+.sector-stat-cta { color: #ef4444; }
+html.light .sector-detail-page .sector-stat-cta { color: #dc2626 !important; }
+
+/* Card surface (light mode) */
+html.light .sector-detail-page .sector-stat-card {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+html.light .sector-detail-page .sector-stat-card:hover {
+  border-color: rgba(220, 38, 38, 0.4) !important;
+}
+html.light .sector-detail-page .sector-stat-value { color: #0f172a !important; }
+html.light .sector-detail-page .sector-stat-label { color: #475569 !important; }
+
+/* Sparkline bars (light mode) */
+html.light .sector-detail-page .sector-stat-card .bg-red-500\/60 {
+  background-color: rgba(220, 38, 38, 0.45) !important;
+}
+
+/* Divider inside card */
+html.light .sector-detail-page .sector-stat-card .sector-divider {
+  border-color: #e2e8f0 !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ═══════════════════════════════════════════════════════════════
+   CAREERS APPLY MODAL — Light Mode Enforcement
+   ═══════════════════════════════════════════════════════════════ */
+
+html.light .careers-apply-modal {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+html.light .careers-apply-modal h3,
+html.light .careers-apply-modal .text-white {
+  color: #0f172a !important;
+}
+
+html.light .careers-apply-modal p,
+html.light .careers-apply-modal .text-slate-300,
+html.light .careers-apply-modal .text-slate-400 {
+  color: #475569 !important;
+}
+
+html.light .careers-apply-modal label {
+  color: #334155 !important;
+}
+
+/* Inputs inside modal */
+html.light .careers-apply-modal input,
+html.light .careers-apply-modal select,
+html.light .careers-apply-modal textarea {
+  background-color: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+html.light .careers-apply-modal input::placeholder,
+html.light .careers-apply-modal textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Inner Info Box */
+html.light .careers-apply-modal .bg-white\/5 {
+  background-color: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* ═══════════════════════════════════════════════════════════════
+   CAREERS SECTION — Light-mode Text Fixes
+   (Search bar, Card Titles, Empty State)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* 1. Search Bar Input Text Fix */
+html.light #careers input[type="text"],
+html.light #careers input[type="search"] {
+  color: #0f172a !important;
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+}
+html.light #careers input::placeholder {
+  color: #94a3b8 !important;
+}
+html.light #careers .text-slate-400 {
+  color: #64748b !important;
+}
+
+/* 2. Job Card Titles Fix (Before hover and on hover) */
+html.light #careers .group h3,
+html.light #careers .group h3.text-white {
+  color: #0f172a !important;
+}
+html.light #careers .group:hover h3 {
+  color: #dc2626 !important; /* Keeps the red hover effect */
+}
+
+/* 3. Job Card Division Text */
+html.light #careers .group p.text-slate-400 {
+  color: #475569 !important;
+}
+
+/* 4. Empty State Text (No jobs found) */
+html.light #careers .text-center h3 {
+  color: #0f172a !important;
+}
+html.light #careers .text-center p {
+  color: #475569 !important;
+}
+
+/* 5. Card Skill Tags (AutoCAD, Revit, etc.) */
+html.light #careers .group span.bg-white\/5 {
+  background-color: #f1f5f9 !important;
+  color: #334155 !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* 6. Card Deadlines */
+html.light #careers .group .text-slate-400 strong.text-white {
+  color: #0f172a !important;
+}
+
+/* 7. "View Details" button text */
+html.light #careers .group button.text-slate-300 {
+  color: #475569 !important;
+}
+html.light #careers .group button.text-slate-300:hover {
+  color: #dc2626 !important;
+}
+/* ═══════════════════════════════════════════════════════════════
+   SERVICE MODAL — Metrics Badge Light & Dark Mode Fixes
+   ═══════════════════════════════════════════════════════════════ */
+
+/* --- Default (Dark Theme) --- */
+.metrics-badge {
+  background-color: rgba(0, 0, 0, 0.4) !important;
+  color: #f1f5f9 !important;
+  padding: 2px 8px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+/* --- Light Theme Override --- */
+html.light .metrics-badge,
+html.light .service-modal-header .metrics-badge {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #e2e8f0;
+  font-weight: 600;
+}
+/* ═══════════════════════════════════════════════════════════════
+   SERVICE MODAL — "Key Deliverables" Heading Light Mode Fix
+   ═══════════════════════════════════════════════════════════════ */
+
+.deliverables-heading {
+  background-color: transparent !important;
+  color: #ffffff !important;
+}
+
+html.light .deliverables-heading {
+  background-color: transparent !important;
+  color: #0f172a !important; /* Dark slate for light mode */
+}
+
+/* Ensure the box behind it stays light in light mode */
+html.light .service-modal-header + div .bg-white\/\[0\.03\] {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PROJECT MODAL (OurProjects) — Bento Grid Text Light Mode Fix
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Target the specific Bento Grid text that is going invisible */
+html.light .project-modal-header + div .text-white,
+html.light .project-modal-header + div span.text-white,
+html.light .project-modal-header + div .font-semibold.text-white {
+  color: #0f172a !important;
+}
+
+/* Keep the labels (LEAD CONSULTANT, etc) slate */
+html.light .project-modal-header + div .text-slate-400 {
+  color: #64748b !important;
+}
+
+/* Keep the Impact Scope value red */
+html.light .project-modal-header + div .text-red-400 {
+  color: #dc2626 !important;
+}
+
+/* Ensure the bento grid box has a clean light background */
+html.light .project-modal-header + div .bg-white\/\[0\.03\] {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}

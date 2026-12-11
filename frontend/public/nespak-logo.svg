@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 395" width="100%" height="100%">
+  <!-- Official NESPAK 6-Block Monogram Emblem -->
+  <!-- Row 1: N - E - S -->
+  
+  <!-- Block N: Solid block with top-right and bottom-left circular scoops -->
+  <path
+    d="M 30 20 L 130 20 A 42 42 0 0 0 214 20 L 214 185 L 114 185 A 42 42 0 0 0 30 185 Z"
+    fill="#831719"
+  />
+
+  <!-- Block E: Solid block with 2 circular notches on right edge -->
+  <path
+    d="M 239 20 L 424 20 L 424 45 C 382 45 382 98 424 98 C 382 98 382 158 424 158 L 424 185 L 239 185 Z"
+    fill="#831719"
+  />
+
+  <!-- Block S: Solid block with top-right notch, middle-left scoop, and bottom scoop -->
+  <path
+    d="M 449 20 L 588 20 C 588 62 628 62 634 62 L 634 185 L 590 185 C 545 185 545 140 495 140 C 449 140 449 98 449 98 C 485 98 485 62 449 62 Z"
+    fill="#831719"
+  />
+
+  <!-- Row 2: P - A - K -->
+
+  <!-- Block P: Solid block with D-cutout counter and large bottom-right cutout -->
+  <path
+    d="M 30 215 L 214 215 L 214 278 C 150 278 150 375 110 375 L 30 375 Z M 162 245 C 162 238 156 232 148 232 L 115 232 L 115 264 L 148 264 C 156 264 162 258 162 245 Z"
+    fill="#831719"
+    fill-rule="evenodd"
+  />
+
+  <!-- Block A: Trapezoidal block with central bottom rounded arch -->
+  <path
+    d="M 256 215 L 407 215 L 424 375 L 366 375 C 366 332 297 332 297 375 L 239 375 Z"
+    fill="#831719"
+  />
+
+  <!-- Block K: Solid block with middle-right notch and bottom-right arch cutout -->
+  <path
+    d="M 449 215 L 634 215 L 634 262 C 592 262 592 312 634 312 L 634 375 L 568 375 C 568 335 508 335 508 375 L 449 375 Z"
+    fill="#831719"
+  />
+</svg>

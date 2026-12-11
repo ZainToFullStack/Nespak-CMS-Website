@@ -1,0 +1,6 @@
+{
+  "name": "NESPAK - National Engineering Services Pakistan",
+  "description": "Premier engineering consultancy organization delivering world-class infrastructure, energy, water resources, and urban planning solutions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
